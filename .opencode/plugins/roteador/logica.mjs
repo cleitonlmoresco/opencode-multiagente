@@ -39,8 +39,16 @@ function raciocinio(m) {
 }
 
 export function escolherModelo(modelos, papel, config = {}) {
-  const fixo = parseRef(config[papel])
-  if (fixo) return fixo
+  const refs = (Array.isArray(config[papel]) ? config[papel] : [config[papel]])
+    .map(parseRef)
+    .filter(Boolean)
+  if (refs.length) {
+    const disponivel = (ref) => modelos.some((m) =>
+      m && m.providerID === ref.providerID && m.id === ref.id &&
+      m.enabled !== false && m.status === "active"
+    )
+    return refs.find(disponivel) ?? refs[0] ?? null
+  }
   const candidatos = (Array.isArray(modelos) ? modelos : []).filter((m) =>
     m && m.enabled !== false && m.status === "active" && m.type !== "image" &&
     m.type !== "video" && m.type !== "decision" && comFerramentas(m)

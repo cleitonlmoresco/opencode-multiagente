@@ -28,3 +28,7 @@ test("todo agente tem papel", () => {
     assert.ok(PAPEIS[a], `papel ausente: ${a}`)
   }
 })
+test("config local em lista escolhe o primeiro modelo disponivel", () => {
+  const cfg = { barato: ["x/ausente", "b/paid", "a/free"] }
+  assert.deepEqual(escolherModelo(modelos, "barato", cfg), { providerID: "b", id: "paid" })
+})
