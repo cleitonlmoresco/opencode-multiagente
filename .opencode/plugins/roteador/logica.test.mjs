@@ -32,3 +32,11 @@ test("config local em lista escolhe o primeiro modelo disponivel", () => {
   const cfg = { barato: ["x/ausente", "b/paid", "a/free"] }
   assert.deepEqual(escolherModelo(modelos, "barato", cfg), { providerID: "b", id: "paid" })
 })
+test("funcoes criticas usam papel pago", () => {
+  assert.equal(PAPEIS.maestro, "critico")
+  assert.equal(PAPEIS.revisor, "critico")
+  assert.equal(PAPEIS.auditor, "critico")
+  assert.equal(PAPEIS.guardiao, "critico")
+  assert.equal(PAPEIS.explorador, "barato")
+  assert.equal(PAPEIS.implementador, "barato")
+})

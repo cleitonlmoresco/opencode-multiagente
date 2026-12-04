@@ -126,13 +126,13 @@ não desce sozinho na mesma sessão. Os IDs de modelo ficam em
 ## Roteador automático
 
 Nenhum ID de modelo é versionado. O plugin `.opencode/plugins/roteador/` atribui
-um **papel** a cada agente (`barato`, `raciocinio`, `visao`, `pago`) e resolve o
+um **papel** a cada agente (`barato`, `raciocinio`, `visao`, `critico`) e resolve o
 modelo real no início da sessão:
 
 1. `~/.config/opencode/multiagente-modelos.json` (opcional, por máquina), ex.:
    `{ "barato": "provider/modelo", "pago": "provider/modelo" }`.
 2. Se ausente, `ctx.model.list()` escolhe automaticamente: gratuito para
-   `barato`, não gratuito para `pago`, com visão para `visao`, com variantes de
+   `barato`, pago para `critico`, não gratuito para `raciocinio`, com visão para `visao`, com variantes de
    esforço para `raciocinio`.
 
 `MULTIAGENTE_ROTEADOR=0` desliga e os agentes herdam o modelo da sessão. O
