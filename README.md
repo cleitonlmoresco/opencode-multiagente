@@ -261,6 +261,9 @@ Edite `PROTOCOLO_AGENTES.md` (projeto) ou `INSTRUCOES_UNIVERSAIS.md` (globais), 
   política de uso própria; não envie dado sensível para eles.
 - Os plugins só trocam o modelo da sessão; não enviam conteúdo para lugar nenhum.
 
-+
+## Licenca
 
-MIT.
+**GPL-3.0** - copyleft forte. Veja [`LICENSE`](LICENSE) (texto oficial) e
+[`NOTICE`](NOTICE) (copyright). Voce pode usar, modificar e redistribuir, mas
+derivados distribuidos devem permanecer sob GPL-3.0 com o codigo-fonte
+disponivel.
