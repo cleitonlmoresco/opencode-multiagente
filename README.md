@@ -141,8 +141,10 @@ modelos indisponíveis em vermelho. A lista **não é versionada**: ela vem de
 }
 ```
 
-O contador verde é atualizado a cada 60 s a partir de `ctx.client.model.list()`.
-Para desligar, remova a entrada de `plugins`.
+A parte servidora também **prefixa o nome de cada modelo no seletor** (`🟢`/`🔴`).
+Nenhum modelo é ocultado: a lista só colore o nome, então os indisponíveis
+continuam visíveis e selecionáveis. A lista local fica em
+`~/.config/opencode/status-modelos.json`.
 
 ## Roteador automático
 
