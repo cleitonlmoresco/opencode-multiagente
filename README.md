@@ -123,6 +123,27 @@ Regras: tarefa mecânica começa em T0/T1; revisão é sempre T3/T4; subiu de n�
 não desce sozinho na mesma sessão. Os IDs de modelo ficam em
 `.opencode/agents/*.md` e não são publicados nesta página.
 
+## Indicador de modelos no compositor
+
+O plugin GUI `.opencode/plugins/status-modelos/` mostra uma pill com
+`🟢 <disponíveis> 🔴 <indisponíveis>` acima do compositor. O menu lista os
+modelos indisponíveis em vermelho. A lista **não é versionada**: ela vem de
+`options.indisponiveis` no `opencode.json` local:
+
+```jsonc
+{
+  "plugins": [
+    {
+      "package": "./.opencode/plugins/status-modelos",
+      "options": { "indisponiveis": ["provider/modelo"] }
+    }
+  ]
+}
+```
+
+O contador verde é atualizado a cada 60 s a partir de `ctx.client.model.list()`.
+Para desligar, remova a entrada de `plugins`.
+
 ## Roteador automático
 
 Nenhum ID de modelo é versionado. O plugin `.opencode/plugins/roteador/` atribui
