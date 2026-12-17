@@ -91,7 +91,8 @@ export default {
       let destino = escolherFallback(modelo, fallbacks, reserva, disponivel)
       if (!destino && process.env.MULTIAGENTE_COTA_AUTO !== "0") {
         try {
-          const modelos = await ctx.model.list()
+          const lista = await ctx.model.list()
+          const modelos = Array.isArray(lista) ? lista : Array.isArray(lista?.data) ? lista.data : []
           destino = escolherModeloAutomatico(modelos, modelo, bloqueios, Date.now())
         } catch (erro) {
           console.error("[cota] não foi possível listar modelos alternativos:", erro)

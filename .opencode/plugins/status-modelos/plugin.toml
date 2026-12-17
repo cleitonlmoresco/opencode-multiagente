@@ -1,0 +1,5 @@
+id = "status-modelos"
+name = "Status de modelos"
+version = "1.0.0"
+contract = "1.0"
+description = "Mostra disponibilidade dos modelos no compositor e no seletor"

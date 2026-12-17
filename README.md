@@ -141,9 +141,11 @@ modelos indisponíveis em vermelho. A lista **não é versionada**: ela vem de
 }
 ```
 
-A parte servidora também **prefixa o nome de cada modelo no seletor** (`🟢`/`🔴`).
-Nenhum modelo é ocultado: a lista só colore o nome, então os indisponíveis
-continuam visíveis e selecionáveis. A lista local fica em
+A parte GUI usa o formato atual do OpenCode Desktop (`plugin.toml` + `init.js`,
+contrato 1.x) e aplica `Models.SetBadges` no seletor: `🟢` para disponível,
+`🔴` para indisponível. A parte servidora também **prefixa o nome de cada modelo
+no seletor** (`🟢`/`🔴`). Nenhum modelo é ocultado: a lista só colore o nome,
+então os indisponíveis continuam visíveis e selecionáveis. A lista local fica em
 `~/.config/opencode/status-modelos.json`.
 
 ## Roteador automático

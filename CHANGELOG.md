@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.1.1 - 2026-12-17
+
+Adequacao ao OpenCode v2.2.5 (contrato de plugin 1.21).
+
+- `roteador`: `ctx.model.list()` passou a devolver `{ location, data }`; os
+  plugins leem `data` (com fallback para array).
+- `cota`: mesma normalizacao na busca automatica de alternativa.
+- `status-modelos`: GUI migrada do bundle legado `gui-experimental.cjs` para
+  `plugin.toml` + `init.js` (contrato 1.x), com `Models.SetBadges` (`🟢`/`🔴`)
+  e pill no compositor.
 ## v0.1.0 - 2026-12-09
 
 Primeira versao publica do roster multiagente para OpenCode V2.

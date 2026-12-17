@@ -21,7 +21,8 @@ export default {
     } catch {
       // sem arquivo local: descoberta automática
     }
-    const modelos = await ctx.model.list()
+    const lista = await ctx.model.list()
+    const modelos = Array.isArray(lista) ? lista : Array.isArray(lista?.data) ? lista.data : []
     const resolvidos: Record<string, string> = {}
     await ctx.agent.transform((editor: any) => {
       for (const [agente, papel] of Object.entries(PAPEIS)) {
