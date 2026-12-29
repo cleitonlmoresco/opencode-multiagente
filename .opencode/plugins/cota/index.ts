@@ -92,7 +92,9 @@ export default {
       if (!destino && process.env.MULTIAGENTE_COTA_AUTO !== "0") {
         try {
           const lista = await ctx.model.list()
-          const modelos = Array.isArray(lista) ? lista : Array.isArray(lista?.data) ? lista.data : []
+          const modelos = Array.isArray(lista) ? lista : Array.isArray(lista?.data) ? lista.data
+            : Array.isArray(lista?.models) ? lista.models
+            : Object.values(lista ?? {}).find(Array.isArray) ?? []
           destino = escolherModeloAutomatico(modelos, modelo, bloqueios, Date.now())
         } catch (erro) {
           console.error("[cota] não foi possível listar modelos alternativos:", erro)

@@ -45,6 +45,7 @@ export function bloqueadoAte(bloqueios, modelo, agora) {
   return typeof ate === "number" && ate > agora ? ate : 0
 }
 export function escolherModeloAutomatico(modelos, atual, bloqueios = new Map(), agora = Date.now()) {
+  modelos = Array.isArray(modelos) ? modelos : []
   const chaveAtual = chaveModelo(atual)
   const candidatos = (Array.isArray(modelos) ? modelos : []).filter((m) =>
     m && m.enabled !== false && m.status !== 'disabled' &&

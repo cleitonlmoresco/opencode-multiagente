@@ -39,6 +39,7 @@ function raciocinio(m) {
 }
 
 export function escolherModelo(modelos, papel, config = {}) {
+  modelos = Array.isArray(modelos) ? modelos : []
   const refs = (Array.isArray(config[papel]) ? config[papel] : [config[papel]])
     .map(parseRef)
     .filter(Boolean)
