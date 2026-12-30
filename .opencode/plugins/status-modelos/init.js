@@ -36,7 +36,7 @@ module.exports = plugin.defineWindow((ctx) => {
       const vermelhos = modelos.filter((m) => ehRuim(m, ruins))
       const verdes = modelos.length - vermelhos.length
       return {
-        label: "Modelos 🟢" + verdes + " 🔴" + vermelhos.length,
+        label: "Modelos OK: " + verdes,
         title: "Disponibilidade dos modelos",
         tone: vermelhos.length ? "warning" : "success",
         rows: vermelhos.map((m) => ({
