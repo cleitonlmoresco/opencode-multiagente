@@ -125,8 +125,7 @@ não desce sozinho na mesma sessão. Os IDs de modelo ficam em
 
 ## Indicador de modelos no compositor
 
-O plugin GUI `.opencode/plugins/status-modelos/` mostra uma pill com
-`🟢 <disponíveis> 🔴 <indisponíveis>` acima do compositor. O menu lista os
+O plugin GUI `.opencode/plugins/status-modelos/` mostra uma pill com `Modelos OK: <n>` acima do compositor. O menu lista os
 modelos indisponíveis em vermelho. A lista **não é versionada**: ela vem de
 `options.indisponiveis` no `opencode.json` local:
 
